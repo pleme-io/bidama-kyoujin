@@ -1,0 +1,6 @@
+[
+{"name":"one more is let through","file":"kyoujin.b","find":"admitted = before[:left] > 0","replace":"admitted = before[:left] >= 0"},
+{"name":"an old try counts for ever","file":"kyoujin.b","find":"filter((t) -> now - t < l[:within], e[1])","replace":"e[1]"},
+{"name":"a limit of none is taken","file":"kyoujin.b","find":"if count < 1 or within < 1","replace":"if false"},
+{"name":"a kept limiter forgets","file":"kyoujin.b","find":"admit(held, key, now)[:limiter]","replace":"held"}
+]

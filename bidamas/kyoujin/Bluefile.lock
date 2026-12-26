@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:76780f0ce1c330b7379ef62a85318d3a0462b14d2f03dd3907cda59aa5ea1aa5",
+  "manifest": {
+    "schema": 1,
+    "name": "kyoujin",
+    "version": "0.1.0",
+    "needs": {
+      "jisho": "^0.1.0",
+      "retsu": "^0.1.0"
+    },
+    "when": "anytime",
+    "sources": {},
+    "packages": [],
+    "runs": {},
+    "tools": [],
+    "checks": {},
+    "apps": {},
+    "catalog": null
+  },
+  "sources": {}
+}
