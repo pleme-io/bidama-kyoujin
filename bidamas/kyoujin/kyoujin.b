@@ -14,6 +14,7 @@ request in another.
 
 use("jisho", [:merge])
 use("retsu", %i[is_empty size])
+use("tesuto/tansaku", [:prove])
 
 @doc """
 limiter: at most `count` within `within` milliseconds, for each key.
@@ -142,4 +143,40 @@ test "a kept limiter counts what every process tells it"
   strike(pid, "k", 1)
   assert not allowed?(pid, "k", 2)
   assert allowed?(pid, "k", 100)
+end
+
+def asked_or_waited(message, s)
+  if message == :wait
+    if s[:now] < 8
+      {**s, now: s[:now] + 1}
+    end
+  else
+    answer = admit(s[:limiter], "k", s[:now])
+    let_in = if answer[:admitted]
+      append(s[:let_in], [s[:now]])
+    else
+      s[:let_in]
+    end
+    {**s, limiter: answer[:limiter], let_in:}
+  end
+end
+
+test "over every order of asking and waiting, no window ever lets in more than its count"
+  within = (t, s) -> size(filter((u) -> u >= t and u < t + 3, s[:let_in]))
+  o = prove(
+    {
+      start: [{limiter: limiter(2, 3), now: 0, let_in: []}],
+      moves: (_s) -> %i[ask wait],
+      step: asked_or_waited,
+      always: [
+        [
+          "two in any three",
+          (s) -> is_empty(filter((t) -> within(t, s) > 2, s[:let_in]))
+        ]
+      ],
+      sometimes: [["the limit is met", (s) -> size(s[:let_in]) > 2]]
+    },
+    {}
+  )
+  assert o[:states] > 100
 end

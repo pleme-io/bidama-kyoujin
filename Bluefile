@@ -3,6 +3,8 @@ package("bidama-kyoujin", "0.1.0")
 packages("bidamas")
 packages("spec")
 source("bidama-tsukiawase", "github:pleme-io/bidama-tsukiawase", "bidamas")
+source("bidama-gurafu", "github:pleme-io/bidama-gurafu", "bidamas")
+source("bidama-tesuto", "github:pleme-io/bidama-tesuto", "bidamas")
 catalog("bidamas/CATALOG.md")
 coverage("gen/test-beside.b")
 
